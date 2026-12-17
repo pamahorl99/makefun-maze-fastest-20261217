@@ -102,11 +102,13 @@ def main():
             data = fh.read()
         out_path = None
     else:
-        name = os.listdir("/input")[0]
-        with open("/input/" + name, "rb") as fh:
+        in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+        out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+        name = os.listdir(in_dir)[0]
+        with open(os.path.join(in_dir, name), "rb") as fh:
             data = fh.read()
         stem = name[:-3] if name.endswith(".in") else name
-        out_path = "/output/" + stem + ".out"
+        out_path = os.path.join(out_dir, stem + ".out")
     answers = []
     append = answers.append
     for chunk in data.split(b"\n\n"):
